@@ -1,5 +1,5 @@
 import { FontToggle } from "@/components/FontToggle";
-import { InputInline } from "@/components/Searchbar";
+import { InputButtonGroup } from "@/components/Searchbar";
 import Grainient from "@/components/Grainient";
 
 export default function Home() {
@@ -7,7 +7,7 @@ export default function Home() {
     <div className="relative min-h-screen">
       <div className="absolute inset-0 z-0">
         <Grainient
-          colors={["#0c0c0f", "#3f3f46", "#a1a1aa", "#fafafa"]}
+          colors={["#0c0c0f", "#3f3f46", "#a1a1aa", "#3f3f46"]}
           angle={55}
           flow={0.8}
           silk={0.35}
@@ -45,8 +45,8 @@ export default function Home() {
           </div>
         </header>
         <main className="flex flex-1 flex-col items-center px-4 pt-24">
-          <div className="w-1/2 pointer-events-auto">
-            <InputInline />
+          <div className="md:w-1/2 w-full pointer-events-auto">
+            <InputButtonGroup />
           </div>
         </main>
         <footer className="py-4 text-sm pointer-events-auto">
