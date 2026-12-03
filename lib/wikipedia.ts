@@ -1,18 +1,22 @@
-const UA = "Weitgeist/1.0 adityaroychoudhary@outlook.com";
+"server only";
 
-interface wikiObj {
+const UA = "Weitgeist/1.0 (adityaroychoudhary@outlook.com)";
+
+interface RawPage {
+  key: string;
+  title: string;
+  description?: string | null;
+  thumbnail?: { url: string } | null;
+}
+
+export interface SearchResult {
   key: string;
   title: string;
   description: string | null;
-  thumbnail: {
-    mimetype: string;
-    width: number;
-    height: number;
-    url: string;
-  } | null;
+  thumbnail: string | null;
 }
 
-export async function searchTitles(q: string): Promise<wikiObj[]> {
+export async function searchTitles(q: string): Promise<SearchResult[]> {
   const url = `https://en.wikipedia.org/w/rest.php/v1/search/title?q=${encodeURIComponent(q)}&limit=5`;
 
   const res = await fetch(url, {
@@ -21,14 +25,12 @@ export async function searchTitles(q: string): Promise<wikiObj[]> {
 
   if (!res.ok) throw new Error(`Wikipedia ${res.status}`);
 
-  const data = await res.json();
+  const data: { pages: RawPage[] } = await res.json();
 
-  const formattedData: wikiObj[] = data.pages.map((p: wikiObj) => ({
+  return data.pages.map((p) => ({
     key: p.key,
     title: p.title,
-    description: p.description,
-    thumbnail: p.thumbnail,
+    description: p.description ?? null,
+    thumbnail: p.thumbnail ? `https:${p.thumbnail.url}` : null,
   }));
-
-  return formattedData;
 }
