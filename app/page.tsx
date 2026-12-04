@@ -17,9 +17,15 @@ export default function Home() {
           <h1>A focused encyclopedia.</h1>
           <InputButtonGroup />
           <p className="search-hint" aria-label="Keyboard shortcuts">
-            <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
-            <span><kbd>Enter</kbd> open</span>
-            <span><kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>K</kbd> focus search</span>
+            <span>
+              <kbd>↑</kbd> <kbd>↓</kbd> navigate
+            </span>
+            <span>
+              <kbd>Enter</kbd> open
+            </span>
+            <span>
+              <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>K</kbd> focus search
+            </span>
           </p>
         </div>
       </main>
