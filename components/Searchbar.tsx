@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { SearchIcon } from "lucide-react";
@@ -15,10 +15,25 @@ import {
 
 export function InputButtonGroup() {
   const router = useRouter();
+  const inputId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        inputRef.current?.focus();
+        setOpen(true);
+      }
+    }
+
+    window.addEventListener("keydown", focusSearch);
+    return () => window.removeEventListener("keydown", focusSearch);
+  }, []);
 
   // Fetch suggestions after a 250ms pause in typing
   useEffect(() => {
@@ -76,6 +91,7 @@ export function InputButtonGroup() {
       setActiveIndex((i) => (results.length ? (i + 1) % results.length : -1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
+      setOpen(true);
       setActiveIndex((i) =>
         results.length ? (i <= 0 ? results.length - 1 : i - 1) : -1,
       );
@@ -94,31 +110,40 @@ export function InputButtonGroup() {
     <div className="relative w-full">
       <InputGroup>
         <InputGroupInput
+          ref={inputRef}
           value={query}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           onFocus={() => setOpen(true)}
           onBlur={() => setOpen(false)}
-          placeholder="Type to search..."
+          placeholder="Search articles"
           role="combobox"
           aria-expanded={showList}
-          aria-controls="search-results"
+          aria-controls={`${inputId}-results`}
+          aria-activedescendant={
+            showList && activeIndex >= 0
+              ? `${inputId}-result-${activeIndex}`
+              : undefined
+          }
           aria-autocomplete="list"
         />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton onClick={submit}>Search</InputGroupButton>
+          <InputGroupButton onClick={submit} aria-label="Search">
+            Search
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
 
       {showList && (
         <ul
-          id="search-results"
+          id={`${inputId}-results`}
           role="listbox"
           className="absolute top-full z-50 mt-2 w-full overflow-hidden rounded-xl border border-white/10 bg-popover p-1 text-popover-foreground shadow-lg"
         >
           {results.map((r, i) => (
             <li
               key={r.key}
+              id={`${inputId}-result-${i}`}
               role="option"
               aria-selected={i === activeIndex}
               onMouseDown={(e) => {

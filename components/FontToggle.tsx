@@ -7,7 +7,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { MenuIcon } from "./ui/menu";
 
 export function FontToggle() {
   function setFont(font: "sans" | "mono") {
@@ -25,7 +24,7 @@ export function FontToggle() {
           />
         }
       >
-        <MenuIcon />
+        <span className="font-menu-label" aria-hidden="true">Aa</span>
         <span className="sr-only">Font selection</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./design.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Inter } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
@@ -8,8 +9,8 @@ import { cn } from "@/lib/utils";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Weitgeist | Wikipedia Reimagined",
-  description: "A modern wikipedia app. Credits - Wikipedia Commons",
+  title: "Weitgeist — a quieter way to explore",
+  description: "A focused encyclopedia for curious minds.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,8 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider
           attribute="class"
           forcedTheme="dark"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
           disableTransitionOnChange
         >
           {children}
